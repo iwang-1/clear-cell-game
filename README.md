@@ -10,4 +10,10 @@ javac -d out $(find . -name '*.java')
 java -cp out Main
 ```
 
-The `strategy` parameter sets how many neighbouring directions are searched. The game ends when a cell reaches the bottom row. A Swing front end is in `src/gui`; `test/Main.java` checks the model headlessly (scoring, row fill, game over).
+The `strategy` parameter sets how many neighbouring directions are searched. Each cleared cell scores a point. Each animation step pushes the board down and adds a random row at the top, and the game ends when a cell reaches the bottom row. `test/Main.java` checks the model headlessly (scoring, row fill, game over).
+
+A Swing front end is in `src/gui`. It asks for the number of rows, columns and the step interval in milliseconds, and shows the score when the game ends. After building, start it with:
+
+```bash
+java -cp out gui.GameGUI
+```
